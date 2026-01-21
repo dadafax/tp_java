@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Boutique de Thés</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</head>
+<body class="container mt-4">
+<h1>Boutique de Thés</h1>
+
+<form class="row g-2 mb-3" method="get" th:action="@{/}">
+    <div class="col-auto">
+        <input type="text" name="search" th:value="${search}" class="form-control" placeholder="Rechercher par nom">
+    </div>
+    <div class="col-auto">
+        <select name="type" class="form-select">
+            <option value="">Tous types</option>
+            <option th:each="t : ${types}" th:value="${t}" th:text="${t}" th:selected="${t==selectedType}"></option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="sort" class="form-select">
+            <option value="">Trier</option>
+            <option value="nom" th:selected="${sort=='nom'}">Nom</option>
+            <option value="prix" th:selected="${sort=='prix'}">Prix</option>
+            <option value="quantite" th:selected="${sort=='quantite'}">Quantité</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="dir" class="form-select">
+            <option value="asc" th:selected="${dir=='asc'}">Asc</option>
+            <option value="desc" th:selected="${dir=='desc'}">Desc</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrer</button>
+        <a class="btn btn-success" th:href="@{/nouveau}">Ajouter un thé</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Nom</th>
+        <th>Type</th>
+        <th>Origine</th>
+        <th>Prix</th>
+        <th>Quantité</th>
+        <th>Date réception</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${produits}">
+        <td th:text="${p.nom}">Nom</td>
+        <td th:text="${p.typeThe}">Type</td>
+        <td th:text="${p.origine}">Origine</td>
+        <td th:text="${p.prix}">Prix</td>
+        <td th:text="${p.quantiteStock}">Quantité</td>
+        <td th:text="${p.dateReception}">Date</td>
+        <td>
+            <a th:href="@{|/modifier/${p.id}|}" class="btn btn-sm btn-primary">Modifier</a>
+            <a href="#" th:attr="data-id=${p.id}" class="btn btn-sm btn-danger btn-suppr">Supprimer</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<script>
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.classList.contains('btn-suppr')) {
+            e.preventDefault();
+            const id = e.target.getAttribute('data-id');
+            if (confirm('Confirmez-vous la suppression du produit #' + id + ' ?')) {
+                window.location.href = '/supprimer/' + id;
+            }
+        }
+    });
+</script>
+</body>
+</html>
